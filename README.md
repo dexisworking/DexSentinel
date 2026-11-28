@@ -2,104 +2,99 @@
 
 ![DexSentinel OG Image](./public/dexsentinel-og.png)
 
-**DexSentinel** is a high-performance, real-time threat intelligence aggregator designed to provide global visibility into attack surface pressure. It correlates live telemetry with public OSINT feeds to offer a unified dashboard for security researchers and SOC analysts.
+**DexSentinel** is a real-time threat intelligence aggregator designed to correlate live telemetry with public OSINT feeds in a unified workspace for security researchers and SOC analysts.
 
 ---
 
-## 🚀 Live Demo
-Experience the live intelligence feed: **[https://dexsentinel.iamdex.codes](https://dexsentinel.iamdex.codes)**
+## Live Demo
 
----
+[Open DexSentinel](https://dexsentinel.iamdex.codes)
 
-## ✨ Key Features
+## Key Features
 
-- **Global Threat Map**: Visualizing attack surface pressure using D3.js and TopoJSON. Real-time pulses indicate live detections from session telemetry and OSINT sources.
-- **Unified IOC Investigation**: Sub-second reputation lookups for IPs, Domains, and File Hashes via a multi-provider integration pipeline.
-- **Multi-Source Correlation**: Aggregates data from VirusTotal, AbuseIPDB, Shodan, CrowdSec, and ThreatFox.
-- **Queue-First Architecture**: Built with BullMQ and Redis for resilient, asynchronous threat processing and historical ingress tracking.
-- **Trending CVE Watch**: Real-time monitoring of high-pressure vulnerabilities and active campaigns.
-- **Session Telemetry**: Seamless integration for tracking live telemetry alongside public hotspots.
+- **Global Threat Map:** Visualizes attack-surface activity using D3.js and TopoJSON.
+- **IOC Investigation:** Reputation lookups for IP addresses, domains, and file hashes through a multi-provider integration pipeline.
+- **Multi-Source Correlation:** Integrates VirusTotal, AbuseIPDB, Shodan, CrowdSec, and ThreatFox.
+- **Queue-First Processing:** Uses BullMQ and Redis for asynchronous threat-processing jobs.
+- **CVE Monitoring:** Tracks vulnerabilities and active campaigns.
+- **Session Telemetry:** Displays session telemetry alongside public threat intelligence.
 
----
+## Technology Stack
 
-## 🛠️ Technical Stack
+- **Framework:** Next.js 15 (App Router), React 18
+- **Styling:** Tailwind CSS
+- **Visualization:** D3.js and TopoJSON
+- **Animation:** Framer Motion
+- **Persistence:** Supabase (PostgreSQL)
+- **Queueing:** BullMQ and Redis
+- **Validation:** Zod
 
-- **Framework**: [Next.js 15](https://nextjs.org/) (App Router, React 18)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/) with a custom cyber-industrial design system.
-- **Visualization**: [D3.js](https://d3js.org/) & [TopoJSON](https://github.com/topojson/topojson) for geospatial mapping.
-- **Animations**: [Framer Motion](https://www.framer.com/motion/) for fluid UI transitions.
-- **Persistence**: [Supabase](https://supabase.com/) (PostgreSQL) for IOC storage and reputation caching.
-- **Queueing**: [BullMQ](https://docs.bullmq.io/) & [Redis](https://redis.io/) for asynchronous lookup jobs.
-- **Icons**: [Lucide React](https://lucide.dev/)
+## Architecture
 
----
+1. **Ingress:** Public feeds and session telemetry enter through API routes.
+2. **Queueing:** Investigation jobs are dispatched to Redis through BullMQ.
+3. **Processing:** Background workers retrieve context from upstream providers.
+4. **Persistence:** Results are stored and cached in Supabase.
+5. **Streaming:** Server-Sent Events (SSE) deliver live map updates to the frontend.
 
-## 🏗️ Architecture Trace
-
-DexSentinel utilizes a distributed architecture to ensure sub-second response times:
-1. **Ingress**: Public feeds and session telemetry hit the API gateway.
-2. **Queueing**: Jobs are dispatched to Redis via BullMQ.
-3. **Processing**: Specialized workers fetch context from upstream providers (VirusTotal, etc.).
-4. **Persistence**: Results are cached in Supabase for high-speed retrieval.
-5. **Streaming**: Live updates are pushed to the frontend via Server-Sent Events (SSE).
-
----
-
-## 📡 API Documentation
+## API Overview
 
 ### `GET /api/stats`
-Returns aggregate database statistics (total IPs tracked, hashes, active detections).
+Returns aggregate database statistics, such as tracked IPs, hashes, and detections.
 
 ### `GET /api/lookup/ip?q={ip}`
-Asynchronously initiates an investigation for a specific IP. Triggers the background worker if data is stale.
+Initiates an IP investigation and queues background work when the stored data is stale.
 
 ### `GET /api/map/stream`
-A Server-Sent Event (SSE) stream providing real-time threat map updates.
+Provides threat-map updates through a Server-Sent Events stream.
 
----
-
-## 💻 Local Setup
+## Local Development
 
 ### Prerequisites
+
 - Node.js 20+
-- Redis Server (local or managed)
-- Supabase Project
+- Redis (local or managed)
+- A Supabase project
 
-### Installation
+### Setup
 
-1. **Clone the repository**:
+1. Clone this repository:
+
    ```bash
-   git clone https://github.com/your-repo/DexSentinel.git
+   git clone https://github.com/dexisworking/DexSentinel.git
    cd DexSentinel
    ```
 
-2. **Install dependencies**:
+2. Install dependencies:
+
    ```bash
    npm install
    ```
 
-3. **Configure Environment Variables**:
-   Copy `.env.example` to `.env.local` and fill in your API keys:
+3. Create your local environment file and configure the required Supabase, Redis, and provider credentials:
+
    ```bash
    cp .env.example .env.local
    ```
 
-4. **Run the development server**:
+4. Start the Next.js development server:
+
    ```bash
    npm run dev
    ```
 
-5. **Start the background worker**:
-   In a separate terminal:
+5. In a separate terminal, start the background worker:
+
    ```bash
    npm run worker
    ```
 
+Check `.env.example` before starting the application and provide the credentials required by the features you want to run.
+
+## License
+
+Distributed under the MIT License. See [LICENSE](LICENSE).
+
 ---
 
-## 🛡️ License
-Distributed under the MIT License. See `LICENSE` for more information.
-
----
-
-Built with ⚡ by **[Dibyanshu Sekhar](https://iamdex.codes)**
+Built by [Dibyanshu Sekhar](https://iamdex.codes).
